@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Transport Ltd | Marriage &amp; Personal Travel Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal-950: #12091c;
+      --royal-900: #1e102e;
+      --royal-800: #2e1947;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-100: #fef3c7;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(18, 9, 28, 0.06);
+      --shadow-md: 0 12px 30px -8px rgba(18, 9, 28, 0.12);
+      --shadow-lg: 0 24px 48px -12px rgba(18, 9, 28, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hajipur', system-ui, -apple-system, sans-serif;
+      color: var(--slate-900);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--royal-950);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-royal {
+      background: var(--royal-900);
+      color: var(--white);
+    }
+
+    .btn-royal:hover {
+      background: var(--royal-800);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--white);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--royal-900);
+      border: 1.5px solid var(--slate-200);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--royal-900);
+      background: var(--slate-50);
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--royal-950);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ceo-tag {
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(30, 16, 46, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--royal-950);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--gold-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-400);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+
+    .user-pill.active {
+      display: inline-flex;
+    }
+
+    .badge-count {
+      background: var(--gold-400);
+      color: var(--royal-950);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--royal-950) 0%, var(--royal-900) 60%, #2a1444 100%);
+      color: var(--white);
+      padding: 72px 0 84px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-400);
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.04rem;
+      max-width: 550px;
+      margin-bottom: 26px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .hero-highlights span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-highlights span::before {
+      content: '✦';
+      color: var(--gold-400);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Hero Booking Box */
+    .quick-book-card {
+      background: var(--white);
+      color: var(--slate-900);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-book-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--royal-900);
+    }
+
+    .quick-book-card p.sub {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      margin-bottom: 18px;
+    }
+
+    .trip-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--slate-100);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .trip-tab {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .trip-tab.active {
+      background: var(--white);
+      color: var(--royal-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 13px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      background: var(--white);
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold-500);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--rose-600);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--royal-900);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+    }
+
+    /* Fleet Cards */
+    .bg-soft {
+      background: var(--slate-50);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--slate-600);
+    }
+
+    .filter-btn.active {
+      background: var(--royal-900);
+      color: var(--white);
+      border-color: var(--royal-900);
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .vehicle-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vehicle-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .badge-wedding {
+      background: var(--rose-100);
+      color: var(--rose-600);
+    }
+
+    .badge-personal {
+      background: var(--gold-100);
+      color: var(--gold-500);
+    }
+
+    .vehicle-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--royal-900);
+    }
+
+    .vehicle-meta {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+      margin-bottom: 12px;
+    }
+
+    .vehicle-features {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vehicle-features li::before {
+      content: '✓ ';
+      color: var(--emerald-600);
+      font-weight: 700;
+    }
+
+    .vehicle-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .price-tag strong {
+      font-size: 1.25rem;
+      color: var(--royal-900);
+    }
+
+    .price-tag span {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    /* Full Booking Engine Section */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .booking-panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-panel {
+      background: var(--royal-900);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 28px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-400);
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      background: var(--slate-50);
+      cursor: pointer;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .checkbox-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold-500);
+    }
+
+    /* CEO Section */
+    .ceo-section {
+      background: linear-gradient(135deg, var(--royal-950), var(--royal-800));
+      color: var(--white);
+    }
+
+    .ceo-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .ceo-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-400), #b45309);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--royal-950);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .ceo-avatar .initials {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ceo-quote {
+      font-size: 1.12rem;
+      font-style: italic;
+      color: #e2e8f0;
+      margin: 16px 0 22px;
+      line-height: 1.7;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .info-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .info-item {
+      margin-bottom: 18px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--royal-900);
+      margin-bottom: 3px;
+    }
+
+    .info-item span {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--royal-950);
+      color: #94a3b8;
+      padding: 48px 0 24px;
+      font-size: 0.88rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 9, 28, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box.wide {
+      max-width: 680px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--slate-100);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--slate-100);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--slate-600);
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--royal-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .booking-card-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--slate-50);
+    }
+
+    .booking-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--emerald-100);
+      color: var(--emerald-600);
+    }
+
+    .booking-status.cancelled {
+      background: var(--rose-100);
+      color: var(--rose-600);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--royal-900);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-400);
+      box-shadow: var(--shadow-lg);
+      z-index: 3000;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .booking-layout,
+      .ceo-card,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fleet-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        display: none;
+      }
+
+      nav {
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--royal-900);
+        padding: 20px;
+        display: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .fleet-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span>24/7 Wedding &amp; Travel Desk: <strong>+91 7325034109</strong></span>
+        <span>Email: <strong>hajipur@easytransportltd.com</strong></span>
+      </div>
+      <div class="ceo-tag">CEO: Mr. Dheeraj Kumar • Exclusively Marriage &amp; Personal Travel</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+        </div>
+        <span>Easy Transport Ltd <small>Marriage &amp; Personal Travel</small></span>
+      </a>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#fleet">Fleet &amp; Rates</a></li>
+          <li><a href="#book">Book Ride</a></li>
+          <li><a href="#ceo">CEO Message</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline-light" id="loginNavBtn" onclick="openAuthModal('login')">
+          Login / Sign Up
+        </button>
+        <button type="button" class="user-pill" id="userPill" onclick="openBookingsModal()">
+          <span id="userDisplayName">User</span>
+          <span class="badge-count" id="bookingCountBadge">0</span>
+        </button>
+        <a href="#book" class="btn btn-gold">Book Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">Exclusively for Marriage &amp; Personal Travel</div>
+        <h1>Royal <span>Wedding Rides</span> &amp; Comfortable <span>Personal Journeys</span>.</h1>
+        <p>
+          Led by CEO <strong>Mr. Dheeraj Kumar</strong>, Easy Transport Ltd provides luxury decorated cars for Dulha-Dulhan entries, Baraat buses, wedding guest shuttles, and safe AC vehicles for family outstation trips. <strong>No cargo or commercial freight—100% dedicated to celebrations and personal travel.</strong>
+        </p>
+        <div class="hero-highlights">
+          <span>Decorated Wedding Cars</span>
+          <span>Baraat Tempo &amp; AC Coaches</span>
+          <span>Family Outstation Trips</span>
+          <span>Verified Chauffeurs</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-gold">Book Your Vehicle</a>
+          <button type="button" class="btn btn-outline-light" onclick="openBookingsModal()">View My Bookings</button>
+        </div>
+      </div>
+
+      <!-- Quick Availability Checker -->
+      <div class="quick-book-card">
+        <h2>Instant Trip Planner</h2>
+        <p class="sub">Select your occasion to jump straight to booking with live fare estimate.</p>
+
+        <div class="trip-tabs">
+          <button type="button" class="trip-tab active" onclick="setQuickCategory('Marriage / Wedding', this)">Marriage / Baraat</button>
+          <button type="button" class="trip-tab" onclick="setQuickCategory('Personal / Family Travel', this)">Personal Travel</button>
+        </div>
+
+        <form id="quickForm">
+          <div class="form-group">
+            <label>Pickup City / Venue</label>
+            <input type="text" id="quickOrigin" placeholder="e.g., Mahaua / Vaishali /Muzzaffarpur" required />
+          </div>
+          <div class="form-group">
+            <label>Destination / Wedding Banquet</label>
+            <input type="text" id="quickDest" placeholder="e.g., Patna / Siwan / Chhapra" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Travel Date</label>
+              <input type="date" id="quickDate" required />
+            </div>
+            <div class="form-group">
+              <label>Vehicle Preference</label>
+              <select id="quickVehicle">
+                <option value="luxury-wedding">Luxary Cars</option>
+                <option value="fortuner">Ertiga</option>
+                <option value="traveller">Scorpio/Bolero</option>
+                <option value="coach">45-Seater AC Baraat Coach</option>
+                <option value="sedan">Local Tempu</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-royal" style="width: 100%; padding: 13px;">
+            Proceed to Instant Fare &amp; Booking →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Section -->
+  <section class="bg-soft" id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Dedicated Fleet</span>
+        <h2>Vehicles for Every Ceremony &amp; Family Trip</h2>
+        <p>Spotless interiors, uniformed chauffeurs, and customizable floral car decoration for marriage bookings.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterFleet('all', this)">All Vehicles</button>
+        <button class="filter-btn" onclick="filterFleet('wedding', this)">Marriage &amp; Baraat</button>
+        <button class="filter-btn" onclick="filterFleet('personal', this)">Personal &amp; Family Travel</button>
+      </div>
+
+      <div class="fleet-grid" id="fleetGrid">
+        <!-- Cards rendered cleanly in HTML -->
+        <div class="vehicle-card" data-type="wedding">
+          <div>
+            <span class="vehicle-badge badge-wedding">Marriage Special</span>
+            <h3>Luxury Wedding Sedan (Maruti Dzire / Hundai Aura / Toyota Etios)</h3>
+            <div class="vehicle-meta">4 Guests • Ideal for Dulha-Dulhan Entry &amp; Vidaai</div>
+            <ul class="vehicle-features">
+              <li>Fresh floral ribbon &amp; bonnet decor option</li>
+              <li>Chauffeur in formal wedding attire</li>
+              <li>Chilled water &amp; red-carpet arrival</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹ 4500 + Extra Toll</strong> <span>/ event day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('luxury-wedding', 'Marriage / Wedding')">Select</button>
+          </div>
+        </div>
+
+        <div class="vehicle-card" data-type="wedding personal">
+          <div>
+            <span class="vehicle-badge badge-wedding">Wedding &amp; Family</span>
+            <h3>Dzire / Honda City/ Brezza</h3>
+            <div class="vehicle-meta">6–7 Guests • VIP Baraat &amp; Family Outstation</div>
+            <ul class="vehicle-features">
+              <li>Dual-zone AC &amp; plush leather captain seats</li>
+              <li>Ample boot space for wedding trousseau</li>
+              <li>Available decorated or non-decorated</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹5,500</strong> <span>/ day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('fortuner', 'Marriage / Wedding')">Select</button>
+          </div>
+        </div>
+
+        <div class="vehicle-card" data-type="wedding personal">
+          <div>
+            <span class="vehicle-badge badge-wedding">Group Travel</span>
+            <h3>17-Seater Maharaja Tempo Traveller</h3>
+            <div class="vehicle-meta">17 Guests • Relatives, Haldi/Sangeet &amp; Pilgrimage</div>
+            <ul class="vehicle-features">
+              <li>Push-back Maharaja seats &amp; LED music system</li>
+              <li>Carrier rack for luggage &amp; gift hampers</li>
+              <li>Ideal for family yatras &amp; group tours</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹7,200</strong> <span>/ day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('traveller', 'Marriage / Wedding')">Select</button>
+          </div>
+        </div>
+
+        <div class="vehicle-card" data-type="wedding">
+          <div>
+            <span class="vehicle-badge badge-wedding">Baraat Special</span>
+            <h3>45-Seater Luxury AC Baraat Coach</h3>
+            <div class="vehicle-meta">45 Guests • Full Wedding Party &amp; Guest Shuttle</div>
+            <ul class="vehicle-features">
+              <li>Air-suspension smooth ride for elders</li>
+              <li>Hotel-to-banquet shuttle coordination</li>
+              <li>Clean curtains, mic &amp; charging ports</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹16,000</strong> <span>/ day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('coach', 'Marriage / Wedding')">Select</button>
+          </div>
+        </div>
+
+        <div class="vehicle-card" data-type="personal">
+          <div>
+            <span class="vehicle-badge badge-personal">Personal Travel</span>
+            <h3>Executive AC Sedan (Dzire / Honda City)</h3>
+            <div class="vehicle-meta">4 Guests • Airport Drops, Medical &amp; City Trips</div>
+            <ul class="vehicle-features">
+              <li>Verified family-safe driver</li>
+              <li>Fixed transparent outstation packages</li>
+              <li>On-time doorstep pickup guarantee</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹2,600</strong> <span>/ day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('sedan', 'Personal / Family Travel')">Select</button>
+          </div>
+        </div>
+
+        <div class="vehicle-card" data-type="personal">
+          <div>
+            <span class="vehicle-badge badge-personal">Weekend &amp; Outstation</span>
+            <h3>7-Seater Ertiga / Carens Family MPV</h3>
+            <div class="vehicle-meta">6–7 Guests • Hill Stations &amp; Weekend Getaways</div>
+            <ul class="vehicle-features">
+              <li>Budget-friendly family comfort</li>
+              <li>Roof carrier available on request</li>
+              <li>24/7 highway breakdown assistance</li>
+            </ul>
+          </div>
+          <div class="vehicle-footer">
+            <div class="price-tag"><strong>₹3,800</strong> <span>/ day</span></div>
+            <button class="btn btn-royal" onclick="selectVehicleForBooking('mpv', 'Personal / Family Travel')">Select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Booking Section -->
+  <section id="book">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Online Reservation</span>
+        <h2>Book Your Marriage or Personal Trip</h2>
+        <p>Log in or sign up in seconds to confirm your vehicle, lock your fare, and manage bookings anytime.</p>
+      </div>
+
+      <div class="booking-layout">
+        <div class="booking-panel">
+          <form id="fullBookingForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="bookCategory">Booking Purpose *</label>
+                <select id="bookCategory" required>
+                  <option value="Marriage / Wedding">Marriage / Wedding Ceremony</option>
+                  <option value="Personal / Family Travel">Personal / Family Travel</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bookVehicle">Select Vehicle *</label>
+                <select id="bookVehicle" required>
+                  <option value="luxury-wedding">Luxury Wedding Sedan (₹14,500/day)</option>
+                  <option value="fortuner">Toyota Fortuner / Crysta (₹5,500/day)</option>
+                  <option value="traveller">17-Seater Tempo Traveller (₹7,200/day)</option>
+                  <option value="coach">45-Seater AC Baraat Coach (₹16,000/day)</option>
+                  <option value="sedan">Executive AC Sedan (₹2,600/day)</option>
+                  <option value="mpv">7-Seater Family MPV (₹3,800/day)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="bookOrigin">Pickup Address / City *</label>
+                <input type="text" id="bookOrigin" placeholder="House / Hotel / City" required />
+              </div>
+              <div class="form-group">
+                <label for="bookDest">Destination / Banquet Hall *</label>
+                <input type="text" id="bookDest" placeholder="Venue / Destination City" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="bookDate">Travel / Event Date *</label>
+                <input type="date" id="bookDate" required />
+              </div>
+              <div class="form-group">
+                <label for="bookTime">Pickup Time *</label>
+                <input type="time" id="bookTime" value="09:00" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="bookDays">Number of Days *</label>
+                <input type="number" id="bookDays" value="1" min="1" max="30" required />
+              </div>
+              <div class="form-group">
+                <label for="bookKm">Approx. Total Distance (km)</label>
+                <input type="number" id="bookKm" value="120" min="10" max="5000" required />
+              </div>
+            </div>
+
+            <label class="checkbox-card" id="decorWrap">
+              <input type="checkbox" id="weddingDecor" />
+              <span>Add Fresh Floral Wedding Car Decoration (+₹2,500)</span>
+            </label>
+
+            <div class="form-group">
+              <label for="bookNotes">Special Instructions (Optional)</label>
+              <textarea id="bookNotes" rows="2" placeholder="e.g., Rose & marigold ribbon theme, Baraat pickup at 6 PM sharp, extra luggage carrier..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width: 100%; padding: 14px; font-size: 1rem;">
+              Confirm Booking Now
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Fare Breakdown -->
+        <div class="summary-panel">
+          <h3 style="font-size: 1.2rem; margin-bottom: 14px; color: var(--gold-400);">Estimated Fare Summary</h3>
+          <div class="summary-row">
+            <span>Purpose</span>
+            <strong id="sumPurpose">Marriage / Wedding</strong>
+          </div>
+          <div class="summary-row">
+            <span>Vehicle</span>
+            <strong id="sumVehicle">Luxury Wedding Sedan</strong>
+          </div>
+          <div class="summary-row">
+            <span>Base Rental (<span id="sumDays">1</span> day)</span>
+            <strong id="sumBase">₹14,500</strong>
+          </div>
+          <div class="summary-row">
+            <span>Extra Distance Allowance</span>
+            <strong id="sumKmCost">₹0</strong>
+          </div>
+          <div class="summary-row" id="sumDecorRow" style="display: none;">
+            <span>Floral Wedding Decor</span>
+            <strong>₹2,500</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total Payable</span>
+            <span id="sumTotal">₹14,500</span>
+          </div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 14px;">
+            • Pay 20% advance after confirmation or pay driver directly.<br />
+            • Toll &amp; state parking billed on actual receipts.
+          </p>
+          <div id="loginStatusNotice" style="margin-top: 16px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 0.84rem;">
+            Not logged in yet? Clicking <strong>Confirm Booking</strong> will prompt a quick Login / Sign Up.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CEO Spotlight -->
+  <section class="ceo-section" id="ceo">
+    <div class="container">
+      <div class="ceo-card">
+        <div class="ceo-avatar">
+          <div class="initials">DK</div>
+          <strong style="font-size: 1.15rem;">Mr. Dheeraj Kumar</strong>
+          <span style="font-size: 0.82rem; font-weight: 700;">Chief Executive Officer (CEO)</span>
+        </div>
+        <div>
+          <span class="section-tag" style="color: var(--gold-400);">Leadership &amp; Promise</span>
+          <h2 style="font-size: 2rem; margin-bottom: 6px;">Message from CEO Mr. Dheeraj Kumar</h2>
+          <p class="ceo-quote">
+            "At Easy Transport Ltd, we understand that a wedding day happens once in a lifetime and a family journey deserves complete peace of mind. That is why we operate strictly for Marriage and Personal Travel—ensuring every car arrives gleaming, decorated on time, and driven by a respectful, verified chauffeur."
+          </p>
+          <div style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 0.9rem; color: #cbd5e1;">
+            <div><strong style="color: var(--gold-400); display: block; font-size: 1.25rem;">2,500+</strong> Weddings Served</div>
+            <div><strong style="color: var(--gold-400); display: block; font-size: 1.25rem;">100%</strong> Verified Chauffeurs</div>
+            <div><strong style="color: var(--gold-400); display: block; font-size: 1.25rem;">24/7</strong> Direct Desk Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Wedding &amp; Personal Travel Helpdesk</h2>
+        <p>Need multiple cars for a full Baraat or a customized family tour itinerary? Reach out anytime.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-box">
+          <h3 style="margin-bottom: 18px; color: var(--royal-900);">Easy Transport Ltd — Head Office</h3>
+          <div class="info-item">
+            <strong>Chief Executive Officer</strong>
+            <span>Mr. Dheeraj Kumar</span>
+          </div>
+          <div class="info-item">
+            <strong>24/7 Booking &amp; Wedding Helpline</strong>
+            <span>+91 98765 43210 / +91 98765 00112</span>
+          </div>
+          <div class="info-item">
+            <strong>Email Support</strong>
+            <span>bookings@easytransportltd.com</span>
+          </div>
+          <div class="info-item">
+            <strong>Service Scope</strong>
+            <span>Exclusively Marriage Ceremonies, Baraat Coaches &amp; Personal / Family Travel across India</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3 style="margin-bottom: 16px; color: var(--royal-900);">Request a Callback</h3>
+          <form id="callbackForm">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="cbName" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" id="cbPhone" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="form-group">
+              <label>Requirement</label>
+              <input type="text" id="cbNote" placeholder="e.g., Need 3 cars & 1 bus for Nov wedding" required />
+            </div>
+            <button type="submit" class="btn btn-royal" style="width: 100%;">Request Callback</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="color: var(--white); font-size: 1.1rem;">Easy Transport Ltd</strong>
+          <p>CEO: Mr. Dheeraj Kumar • Marriage &amp; Personal Travel Specialists</p>
+        </div>
+        <div style="display: flex; gap: 18px;">
+          <a href="#fleet">Fleet</a>
+          <a href="#book">Book Ride</a>
+          <a href="#ceo">CEO</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Easy Transport Ltd. All rights reserved.</span>
+        <span>Strictly for Marriage &amp; Personal Travel Bookings</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login / Sign Up Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('authModal')">×</button>
+      <h2 style="color: var(--royal-900); margin-bottom: 4px;">Customer Account</h2>
+      <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 16px;">Login or register to confirm and track your bookings.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Login</button>
+        <button type="button" class="auth-tab" id="tabSignupBtn" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Mobile Number or Email</label>
+          <input type="text" id="loginIdentifier" placeholder="e.g., 9811122334" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-royal" style="width: 100%; margin-bottom: 10px;">Login to Account</button>
+        <button type="button" class="btn btn-outline-dark" style="width: 100%;" onclick="demoLogin()">
+          Quick Demo Login (Rahul Verma)
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" style="display: none;">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="regName" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="regPhone" placeholder="+91 98XXX XXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Create Password *</label>
+          <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Create Account &amp; Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-backdrop" id="bookingsModal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('bookingsModal')">×</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-right: 36px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="color: var(--royal-900);">My Bookings</h2>
+          <p style="font-size: 0.85rem; color: var(--slate-600);" id="bookingsUserSubtitle">Manage your marriage &amp; personal travel bookings</p>
+        </div>
+        <button type="button" class="btn btn-outline-dark" id="logoutBtn" onclick="logoutUser()" style="padding: 7px 14px; font-size: 0.82rem; display: none;">
+          Logout
+        </button>
+      </div>
+
+      <div id="bookingsListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // Vehicle Pricing Config (INR)
+    const vehicles = {
+      'luxury-wedding': { name: 'Luxury Wedding Sedan (BMW/Audi)', baseDay: 14500, freeKmPerDay: 80, extraKmRate: 65 },
+      'fortuner':       { name: 'Toyota Fortuner / Innova Crysta', baseDay: 5500, freeKmPerDay: 150, extraKmRate: 24 },
+      'traveller':      { name: '17-Seater Maharaja Tempo Traveller', baseDay: 7200, freeKmPerDay: 150, extraKmRate: 28 },
+      'coach':          { name: '45-Seater Luxury AC Baraat Coach', baseDay: 16000, freeKmPerDay: 150, extraKmRate: 55 },
+      'sedan':          { name: 'Executive AC Sedan (Dzire/City)', baseDay: 2600, freeKmPerDay: 150, extraKmRate: 14 },
+      'mpv':            { name: '7-Seater Family MPV (Ertiga/Carens)', baseDay: 3800, freeKmPerDay: 150, extraKmRate: 18 }
+    };
+
+    // Set default date to tomorrow
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    document.getElementById('quickDate').value = tomorrow;
+    document.getElementById('bookDate').value = tomorrow;
+
+    // Mobile Menu
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 4000);
+    }
+
+    // Storage Helpers
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('etl_users') || '[]');
+    }
+    function saveUsers(users) {
+      localStorage.setItem('etl_users', JSON.stringify(users));
+    }
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('etl_current_user') || 'null');
+    }
+    function setCurrentUser(user) {
+      if (user) localStorage.setItem('etl_current_user', JSON.stringify(user));
+      else localStorage.removeItem('etl_current_user');
+      updateAuthUI();
+    }
+    function getBookings() {
+      return JSON.parse(localStorage.getItem('etl_bookings') || '[]');
+    }
+    function saveBookings(list) {
+      localStorage.setItem('etl_bookings', JSON.stringify(list));
+      updateAuthUI();
+    }
+
+    // Seed Demo User if empty
+    if (getUsers().length === 0) {
+      saveUsers([{ name: 'Rahul Verma', phone: '9811122334', email: 'rahul@example.com', password: 'demo' }]);
+    }
+
+    // Update UI based on login state
+    function updateAuthUI() {
+      const user = getCurrentUser();
+      const loginBtn = document.getElementById('loginNavBtn');
+      const userPill = document.getElementById('userPill');
+      const notice = document.getElementById('loginStatusNotice');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      if (user) {
+        loginBtn.style.display = 'none';
+        userPill.classList.add('active');
+        document.getElementById('userDisplayName').textContent = user.name.split(' ')[0];
+        const myBookings = getBookings().filter(b => b.userPhone === user.phone);
+        document.getElementById('bookingCountBadge').textContent = myBookings.length;
+        notice.innerHTML = `Logged in as <strong>${user.name}</strong> (${user.phone}). Ready to confirm instantly!`;
+        logoutBtn.style.display = 'inline-flex';
+      } else {
+        loginBtn.style.display = 'inline-flex';
+        userPill.classList.remove('active');
+        notice.innerHTML = `Not logged in yet? Clicking <strong>Confirm Booking</strong> will prompt a quick Login / Sign Up.`;
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    // Modal Controls
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      document.getElementById('authModal').classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+      document.getElementById('tabSignupBtn').classList.toggle('active', !isLogin);
+    }
+
+    // Auth Actions
+    let pendingBookingAfterLogin = null;
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentifier').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const user = getUsers().find(u => (u.phone === id || u.email === id) && u.password === pass);
+
+      if (!user) {
+        showToast('Invalid credentials! Try Demo Login or Create Account.');
+        return;
+      }
+      finishLogin(user);
+    });
+
+    function demoLogin() {
+      const users = getUsers();
+      const demo = users[0];
+      finishLogin(demo);
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      const users = getUsers();
+      if (users.some(u => u.phone === phone)) {
+        showToast('Mobile number already registered. Please login.');
+        switchAuthTab('login');
+        return;
+      }
+      const newUser = { name, phone, email, password };
+      users.push(newUser);
+      saveUsers(users);
+      finishLogin(newUser);
+    });
+
+    function finishLogin(user) {
+      setCurrentUser(user);
+      closeModal('authModal');
+      showToast(`Welcome, ${user.name}!`);
+      if (pendingBookingAfterLogin) {
+        finalizeBooking(pendingBookingAfterLogin);
+        pendingBookingAfterLogin = null;
+      }
+    }
+
+    function logoutUser() {
+      setCurrentUser(null);
+      closeModal('bookingsModal');
+      showToast('Logged out successfully.');
+    }
+
+    // Fleet Filter
+    function filterFleet(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.vehicle-card').forEach(card => {
+        const types = card.dataset.type;
+        card.style.display = (category === 'all' || types.includes(category)) ? 'flex' : 'none';
+      });
+    }
+
+    // Quick Hero Category & Transfer to Full Booking
+    let quickCategory = 'Marriage / Wedding';
+    function setQuickCategory(cat, btn) {
+      quickCategory = cat;
+      document.querySelectorAll('.trip-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    document.getElementById('quickForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('bookCategory').value = quickCategory;
+      document.getElementById('bookOrigin').value = document.getElementById('quickOrigin').value;
+      document.getElementById('bookDest').value = document.getElementById('quickDest').value;
+      document.getElementById('bookDate').value = document.getElementById('quickDate').value;
+      document.getElementById('bookVehicle').value = document.getElementById('quickVehicle').value;
+      updateFareSummary();
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function selectVehicleForBooking(vehicleKey, category) {
+      document.getElementById('bookVehicle').value = vehicleKey;
+      document.getElementById('bookCategory').value = category;
+      updateFareSummary();
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Live Fare Calculator
+    function calculateFareData() {
+      const cat = document.getElementById('bookCategory').value;
+      const vKey = document.getElementById('bookVehicle').value;
+      const days = Math.max(1, parseInt(document.getElementById('bookDays').value) || 1);
+      const km = Math.max(10, parseInt(document.getElementById('bookKm').value) || 10);
+      const decorChecked = document.getElementById('weddingDecor').checked && cat === 'Marriage / Wedding';
+
+      const v = vehicles[vKey];
+      const baseCost = v.baseDay * days;
+      const includedKm = v.freeKmPerDay * days;
+      const extraKm = Math.max(0, km - includedKm);
+      const extraCost = extraKm * v.extraKmRate;
+      const decorCost = decorChecked ? 2500 : 0;
+      const total = baseCost + extraCost + decorCost;
+
+      return { cat, vKey, vName: v.name, days, km, baseCost, extraCost, decorCost, total };
+    }
+
+    function updateFareSummary() {
+      const cat = document.getElementById('bookCategory').value;
+      document.getElementById('decorWrap').style.display = cat === 'Marriage / Wedding' ? 'flex' : 'none';
+
+      const f = calculateFareData();
+      document.getElementById('sumPurpose').textContent = f.cat;
+      document.getElementById('sumVehicle').textContent = f.vName;
+      document.getElementById('sumDays').textContent = f.days;
+      document.getElementById('sumBase').textContent = '₹' + f.baseCost.toLocaleString('en-IN');
+      document.getElementById('sumKmCost').textContent = '₹' + f.extraCost.toLocaleString('en-IN');
+      document.getElementById('sumDecorRow').style.display = f.decorCost > 0 ? 'flex' : 'none';
+      document.getElementById('sumTotal').textContent = '₹' + f.total.toLocaleString('en-IN');
+    }
+
+    ['bookCategory', 'bookVehicle', 'bookDays', 'bookKm', 'weddingDecor'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateFareSummary);
+      document.getElementById(id).addEventListener('input', updateFareSummary);
+    });
+
+    // Submit Full Booking
+    document.getElementById('fullBookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fare = calculateFareData();
+      const bookingPayload = {
+        id: 'ETL-' + Math.floor(100000 + Math.random() * 900000),
+        purpose: fare.cat,
+        vehicle: fare.vName,
+        origin: document.getElementById('bookOrigin').value.trim(),
+        destination: document.getElementById('bookDest').value.trim(),
+        date: document.getElementById('bookDate').value,
+        time: document.getElementById('bookTime').value,
+        days: fare.days,
+        km: fare.km,
+        decor: fare.decorCost > 0 ? 'With Floral Wedding Decor' : 'Standard',
+        notes: document.getElementById('bookNotes').value.trim(),
+        total: fare.total,
+        status: 'Confirmed',
+        createdAt: new Date().toLocaleDateString('en-IN')
+      };
+
+      const user = getCurrentUser();
+      if (!user) {
+        pendingBookingAfterLogin = bookingPayload;
+        showToast('Please login or create an account to confirm your booking.');
+        openAuthModal('login');
+        return;
+      }
+
+      finalizeBooking(bookingPayload);
+    });
+
+    function finalizeBooking(booking) {
+      const user = getCurrentUser();
+      booking.userPhone = user.phone;
+      booking.userName = user.name;
+
+      const all = getBookings();
+      all.unshift(booking);
+      saveBookings(all);
+
+      showToast(`Booking ${booking.id} confirmed! Check My Bookings.`);
+      openBookingsModal();
+    }
+
+    // View & Manage Bookings Modal
+    function openBookingsModal() {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Please login first to view your bookings.');
+        openAuthModal('login');
+        return;
+      }
+
+      document.getElementById('bookingsUserSubtitle').textContent =
+        `Account: ${user.name} (${user.phone})`;
+
+      const list = getBookings().filter(b => b.userPhone === user.phone);
+      const container = document.getElementById('bookingsListContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 30px; color: var(--slate-500);">
+            No bookings yet. Reserve a wedding car or personal trip below!
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map(b => `
+          <div class="booking-card-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+              <strong>${b.id} • ${b.purpose}</strong>
+              <span class="booking-status ${b.status === 'Cancelled' ? 'cancelled' : ''}">${b.status}</span>
+            </div>
+            <div style="font-size:0.9rem; margin-bottom:4px;"><strong>Vehicle:</strong> ${b.vehicle} (${b.decor})</div>
+            <div style="font-size:0.88rem; color:var(--slate-600); margin-bottom:4px;">
+              <strong>Route:</strong> ${b.origin} → ${b.destination}
+            </div>
+            <div style="font-size:0.88rem; color:var(--slate-600); margin-bottom:10px;">
+              <strong>Date &amp; Time:</strong> ${b.date} at ${b.time} (${b.days} day/s)
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--slate-200); padding-top:10px;">
+              <strong style="font-size:1.05rem; color:var(--royal-900);">Total: ₹${b.total.toLocaleString('en-IN')}</strong>
+              ${b.status !== 'Cancelled' ? `<button class="btn btn-outline-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="cancelBooking('${b.id}')">Cancel Booking</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('bookingsModal').classList.add('open');
+    }
+
+    function cancelBooking(id) {
+      const all = getBookings().map(b => b.id === id ? { ...b, status: 'Cancelled' } : b);
+      saveBookings(all);
+      showToast(`Booking ${id} has been cancelled.`);
+      openBookingsModal();
+    }
+
+    // Callback Form
+    document.getElementById('callbackForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showToast('Thank you! Our Wedding & Travel Desk will call you shortly.');
+      e.target.reset();
+    });
+
+    // Init
+    updateAuthUI();
+    updateFareSummary();
+  </script>
+</body>
+</html>
